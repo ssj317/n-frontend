@@ -528,9 +528,9 @@ const calculatePrice = (): { amount: number; symbol: string } => {
              {/* Price */}
 
              <div className="flex items-center space-x-4 mb-4">
-  <div className="flex items-center space-x-3">
-    {/* Display current price */}
-    <span className="text-3xl font-bold text-gray-900">
+                 <div className="flex items-center space-x-3">
+                 {/* Display current price */}
+           <span className="text-3xl font-bold text-gray-900">
       {selectedCountry.flag} {symbol}{amount.toLocaleString()}
     </span>
 
@@ -541,6 +541,17 @@ const calculatePrice = (): { amount: number; symbol: string } => {
           {selectedCountry.flag} ₹{(product.originalPrice ?? 0).toLocaleString()}
         </span>
       )}
+
+      {/* 💰 Making Charges by Country */}
+{product.makingChargesByCountry && product.makingChargesByCountry[selectedCountry.currency] && (
+  <div className="text-sm text-gray-700">
+    <span className="font-medium">Making Charges:</span>{" "}
+    {selectedCountry.flag}{" "}
+    {product.makingChargesByCountry[selectedCountry.currency].symbol}
+    {product.makingChargesByCountry[selectedCountry.currency].amount.toLocaleString()}
+  </div>
+)}
+
 
     {selectedCountry.currency === "INR" &&
       (product.discount ?? 0) > 0 && (
