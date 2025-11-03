@@ -44,6 +44,8 @@ const getMetalColor = (metal: string) => {
   return "#d1d5db"; // fallback gray
 };
 
+
+
 // simple luminance test for readable text color
 const isLightHex = (hex: string) => {
   if (!hex) return true;
@@ -116,6 +118,12 @@ useEffect(() => {
   const [isZoomed, setIsZoomed] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+
+
+  const handleToggleEngravingForm = () => {
+  setShowEngravingForm((prev) => !prev);
+};
+
 
   // Scroll to top when component mounts
   useEffect(() => {
@@ -659,30 +667,33 @@ const calculatePrice = (): { amount: number; symbol: string } => {
             )}
 
             {/* Add Engraving */}
-            <div>
-              <button
-                onClick={() => setShowEngravingForm(!showEngravingForm)}
-                className="flex items-center space-x-2 text-[#9a8457] hover:text-[#8a7547] transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Personal Engraving</span>
-              </button>
-              {showEngravingForm && (
-                <div className="mt-3 p-4 bg-gray-50 rounded-lg">
-                  <input
-                    type="text"
-                    value={engravingText}
-                    onChange={(e) => setEngravingText(e.target.value)}
-                    placeholder="Enter engraving text (max 20 characters)"
-                    maxLength={20}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9a8457] focus:border-[#9a8457]"
-                  />
-                  <div className="text-xs text-gray-500 mt-1">
-                    {engravingText.length}/20 characters • Font: Script
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Add Engraving */}
+<div>
+  <button
+    onClick={handleToggleEngravingForm}
+    className="flex items-center space-x-2 text-[#9a8457] hover:text-[#8a7547] transition-colors"
+  >
+    <Plus className="w-4 h-4" />
+    <span>Add Personal Engraving</span>
+  </button>
+
+  {showEngravingForm && (
+    <div className="mt-3 p-4 bg-gray-50 rounded-lg">
+      <input
+        type="text"
+        value={engravingText}
+        onChange={(e) => setEngravingText(e.target.value)}
+        placeholder="Enter engraving text (max 20 characters)"
+        maxLength={20}
+        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9a8457] focus:border-[#9a8457]"
+      />
+      <div className="text-xs text-gray-500 mt-1">
+        {engravingText.length}/20 characters • Font: Script
+      </div>
+    </div>
+  )}
+</div>
+
 
             {/* Service Features */}
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
@@ -788,105 +799,116 @@ const calculatePrice = (): { amount: number; symbol: string } => {
 
         {/* Description and Details */}
         <div className="mt-16 space-y-8">
-          <div className="bg-white rounded-xl border border-gray-200">
-            <button
-              onClick={() => setExpandedDetails(!expandedDetails)}
-              className="w-full flex items-center justify-between p-8 text-left"
-            >
-              <h2 className="text-2xl font-bold text-gray-900">
-                Product Details
-              </h2>
-              {expandedDetails ? (
-                <ChevronUp className="w-6 h-6 text-gray-600" />
-              ) : (
-                <ChevronDown className="w-6 h-6 text-gray-600" />
-              )}
-            </button>
+  <div className="bg-white rounded-xl border border-gray-200">
+    <button
+      onClick={() => setExpandedDetails(!expandedDetails)}
+      className="w-full flex items-center justify-between p-8 text-left"
+    >
+      <h2 className="text-2xl font-bold text-gray-900">Product Details</h2>
+      {expandedDetails ? (
+        <ChevronUp className="w-6 h-6 text-gray-600" />
+      ) : (
+        <ChevronDown className="w-6 h-6 text-gray-600" />
+      )}
+    </button>
 
-            {expandedDetails && (
-              <div className="px-8 pb-8 bg-gradient-to-b from-white to-gray-50">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4 pb-3 border-b-2 border-[#9a8457]">
-                      SPECIFICATIONS
-                    </h3>
-                    <div className="space-y-3">
-                      {itemDetails.map((detail, index) => (
-                        <div
-                          key={index}
-                          className="flex justify-between py-2 border-b border-gray-100 hover:bg-gray-50 px-2 rounded transition-colors"
-                        >
-                          <span className="text-gray-600">{detail.label}</span>
-                          <span className="font-medium text-[#9a8457]">
-                            {detail.value}
-                          </span>
-                        </div>
-                      ))}
+    {expandedDetails && (
+      <div className="px-8 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* ✅ SPECIFICATIONS */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              SPECIFICATIONS
+            </h3>
+            <div className="space-y-3">
+              {itemDetails.map((detail, index) => (
+                <div
+                  key={index}
+                  className="flex justify-between py-2 border-b border-gray-100"
+                >
+                  <span className="text-gray-600">{detail.label}</span>
+                  <span className="font-medium text-gray-900">
+                    {detail.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* ✅ FIX: Show DIAMOND DETAILS if available */}
+            {product.diamondDetails && (
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                  DIAMOND DETAILS
+                </h3>
+                <div className="bg-gray-50 p-4 rounded-lg text-sm text-gray-700 space-y-2 border border-gray-100">
+                  {Object.entries(product.diamondDetails).map(([key, value]) => (
+                    <div
+                      key={key}
+                      className="flex justify-between border-b border-gray-100 py-1"
+                    >
+                      <span className="capitalize">{key.replace(/([A-Z])/g, " $1")}</span>
+                      <span className="font-medium">{String(value)}</span>
                     </div>
-                  </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-                  <div className="space-y-6">
-                    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4 pb-3 border-b-2 border-[#9a8457]">
-                        CARE INSTRUCTIONS
-                      </h3>
-                      <div className="space-y-2 text-sm text-gray-700">
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Store in provided jewelry box or soft pouch</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Clean with soft, lint-free cloth after each wear</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Avoid contact with perfumes, lotions, and chemicals</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Remove before swimming, exercising, or sleeping</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Have professionally cleaned and inspected annually</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="text-[#9a8457] font-bold mr-2">•</span>
-                          <span>Keep away from extreme temperatures</span>
-                        </p>
+            {/* ✅ Optional: Include side diamond details if present */}
+            {product.sideDiamondDetails && (
+              <div className="mt-6">
+                <h4 className="text-md font-semibold text-gray-900 mb-2">
+                  Side Diamond Details
+                </h4>
+                <div className="bg-gray-50 p-4 rounded-lg text-sm text-gray-700 space-y-2 border border-gray-100">
+                  {Object.entries(product.sideDiamondDetails).map(
+                    ([key, value]) => (
+                      <div
+                        key={key}
+                        className="flex justify-between border-b border-gray-100 py-1"
+                      >
+                        <span className="capitalize">
+                          {key.replace(/([A-Z])/g, " $1")}
+                        </span>
+                        <span className="font-medium">{String(value)}</span>
                       </div>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-[#9a8457] to-[#b39968] p-6 rounded-lg shadow-md text-white">
-                      <h3 className="text-lg font-semibold mb-4 pb-3 border-b-2 border-white/30">
-                        WARRANTY & RETURNS
-                      </h3>
-                      <div className="space-y-2 text-sm">
-                        <p className="flex items-start">
-                          <span className="font-bold mr-2">•</span>
-                          <span>Lifetime warranty against manufacturing defects</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="font-bold mr-2">•</span>
-                          <span>30-day return policy for full refund</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="font-bold mr-2">•</span>
-                          <span>Free resizing within 60 days of purchase</span>
-                        </p>
-                        <p className="flex items-start">
-                          <span className="font-bold mr-2">•</span>
-                          <span>Complimentary professional cleaning service</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                    )
+                  )}
                 </div>
               </div>
             )}
           </div>
+
+          {/* ✅ CARE INSTRUCTIONS + WARRANTY */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              CARE INSTRUCTIONS
+            </h3>
+            <div className="space-y-2 text-sm text-gray-600">
+              <p>• Store in provided jewelry box or soft pouch</p>
+              <p>• Clean with soft, lint-free cloth after each wear</p>
+              <p>• Avoid contact with perfumes, lotions, and chemicals</p>
+              <p>• Remove before swimming, exercising, or sleeping</p>
+              <p>• Have professionally cleaned and inspected annually</p>
+              <p>• Keep away from extreme temperatures</p>
+            </div>
+
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 mt-6">
+              WARRANTY & RETURNS
+            </h3>
+            <div className="space-y-2 text-sm text-gray-600">
+              <p>• Lifetime warranty against manufacturing defects</p>
+              <p>• 30-day return policy for full refund</p>
+              <p>• Free resizing within 60 days of purchase</p>
+              <p>• Complimentary professional cleaning service</p>
+            </div>
+          </div>
         </div>
+      </div>
+    )}
+  </div>
+</div>
+
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
